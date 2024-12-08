@@ -220,6 +220,10 @@ func (c *CRIImageService) Config() criconfig.ImageConfig {
 	return c.config
 }
 
+func (c *CRIImageService) PinnedImage(name string) string {
+	return c.config.PinnedImages[name]
+}
+
 // GRPCService returns a new CRI Image Service grpc server.
 func (c *CRIImageService) GRPCService() runtime.ImageServiceServer {
 	return &GRPCCRIImageService{c}
